@@ -10,9 +10,12 @@ import SwiftData
 
 @main
 struct TimeLapApp: App {
+    static var shared: TimeLapApp!
+    
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            Activity.self,
+            TimeSession.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -22,6 +25,15 @@ struct TimeLapApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+    
+    @MainActor
+    var modelContext: ModelContext {
+        sharedModelContainer.mainContext
+    }
+
+    init() {
+        TimeLapApp.shared = self
+    }
 
     var body: some Scene {
         WindowGroup {
