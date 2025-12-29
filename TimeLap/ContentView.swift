@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import UIKit
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
@@ -435,6 +436,55 @@ struct SettingsView: View {
                 }
                 .font(.subheadline)
                 .foregroundColor(.secondary)
+                .padding(.vertical, 4)
+            }
+            
+            Section(header: Text("Back Tap (Triple Tap)")) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Open TimeLap by triple-tapping the back of your iPhone!")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                    
+                    Button(action: {
+                        if let url = URL(string: "App-Prefs:root=TOUCH") {
+                            openURL(url)
+                        } else if let url = URL(string: UIApplication.openSettingsURLString) {
+                            openURL(url)
+                        }
+                    }) {
+                        HStack {
+                            Image(systemName: "hand.tap.fill")
+                                .font(.title2)
+                            VStack(alignment: .leading) {
+                                Text("Open Settings")
+                                    .font(.headline)
+                                Text("Set up Back Tap to open TimeLap")
+                                    .font(.caption)
+                                    .foregroundColor(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .foregroundColor(.secondary)
+                        }
+                        .padding(.vertical, 8)
+                    }
+                    .buttonStyle(.plain)
+                    
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Setup Instructions:")
+                            .font(.subheadline)
+                            .fontWeight(.semibold)
+                        Text("1. Open Shortcuts app and create a new shortcut")
+                        Text("2. Add \"Open TimeLap\" action (search for TimeLap)")
+                        Text("3. Save the shortcut")
+                        Text("4. Go to Settings → Accessibility → Touch → Back Tap")
+                        Text("5. Select \"Triple Tap\" and choose your shortcut")
+                        Text("6. Triple tap the back of your iPhone to open TimeLap!")
+                    }
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .padding(.top, 4)
+                }
                 .padding(.vertical, 4)
             }
             

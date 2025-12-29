@@ -32,6 +32,17 @@ struct TimeLapShortcuts: AppShortcutsProvider {
                 ],
                 shortTitle: "Stop Tracking",
                 systemImageName: "stop.circle.fill"
+            ),
+            
+            AppShortcut(
+                intent: OpenAppIntent(),
+                phrases: [
+                    "Open \(.applicationName)",
+                    "Launch \(.applicationName)",
+                    "Open TimeLap"
+                ],
+                shortTitle: "Open TimeLap",
+                systemImageName: "app.badge"
             )
         ]
     }

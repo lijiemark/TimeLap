@@ -19,6 +19,7 @@
 		6A0621242EFF230800A4014C /* TimeTrackingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A0621202EFF230800A4014C /* TimeTrackingManager.swift */; };
 		6A0621252EFF230800A4014C /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A0621212EFF230800A4014C /* AppShortcuts.swift */; };
 		6A0621262EFF230800A4014C /* StopTrackingIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A0621222EFF230800A4014C /* StopTrackingIntent.swift */; };
+		6A0621292F0304F800A4014C /* OpenAppIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A0621282F0304F800A4014C /* OpenAppIntent.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,6 +56,7 @@
 		6A0621212EFF230800A4014C /* AppShortcuts.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
 		6A0621222EFF230800A4014C /* StopTrackingIntent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StopTrackingIntent.swift; sourceTree = "<group>"; };
 		6A0621272EFF23A700A4014C /* TimeLap.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TimeLap.entitlements; sourceTree = "<group>"; };
+		6A0621282F0304F800A4014C /* OpenAppIntent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpenAppIntent.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -105,6 +107,7 @@
 		6A0620F22EFF1FCC00A4014C /* TimeLap */ = {
 			isa = PBXGroup;
 			children = (
+				6A0621282F0304F800A4014C /* OpenAppIntent.swift */,
 				6A0621272EFF23A700A4014C /* TimeLap.entitlements */,
 				6A0621212EFF230800A4014C /* AppShortcuts.swift */,
 				6A06211F2EFF230800A4014C /* StartTrackingIntent.swift */,
@@ -277,6 +280,7 @@
 				6A0620F62EFF1FCC00A4014C /* ContentView.swift in Sources */,
 				6A0621262EFF230800A4014C /* StopTrackingIntent.swift in Sources */,
 				6A0621252EFF230800A4014C /* AppShortcuts.swift in Sources */,
+				6A0621292F0304F800A4014C /* OpenAppIntent.swift in Sources */,
 				6A0621242EFF230800A4014C /* TimeTrackingManager.swift in Sources */,
 				6A0620F82EFF1FCC00A4014C /* Item.swift in Sources */,
 				6A0620F42EFF1FCC00A4014C /* TimeLapApp.swift in Sources */,
