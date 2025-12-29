@@ -93,6 +93,15 @@ struct ContentView: View {
                 Label("History", systemImage: "clock.arrow.circlepath")
             }
             .tag(2)
+            
+            // Settings/Info Tab
+            NavigationView {
+                SettingsView()
+            }
+            .tabItem {
+                Label("Info", systemImage: "info.circle")
+            }
+            .tag(3)
         }
         .onAppear {
             trackingManager.setModelContext(modelContext)
@@ -364,6 +373,81 @@ struct HistoryRow: View {
         } else {
             return "\(minutes)m"
         }
+    }
+}
+
+struct SettingsView: View {
+    @Environment(\.openURL) private var openURL
+    
+    var body: some View {
+        List {
+            Section(header: Text("Siri Shortcuts")) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Set up Siri shortcuts to track time with your voice!")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                    
+                    Button(action: {
+                        if let url = URL(string: "shortcuts://") {
+                            openURL(url)
+                        }
+                    }) {
+                        HStack {
+                            Image(systemName: "mic.fill")
+                                .font(.title2)
+                            VStack(alignment: .leading) {
+                                Text("Open Shortcuts App")
+                                    .font(.headline)
+                                Text("Tap + to add TimeLap shortcuts")
+                                    .font(.caption)
+                                    .foregroundColor(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .foregroundColor(.secondary)
+                        }
+                        .padding(.vertical, 8)
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.vertical, 4)
+            }
+            
+            Section(header: Text("How to Use")) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("1. Open the Shortcuts app")
+                    Text("2. Tap the + button")
+                    Text("3. Search for 'TimeLap'")
+                    Text("4. Select 'Start Tracking' or 'Stop Tracking'")
+                    Text("5. Fill in an activity name")
+                    Text("6. Tap 'Add to Siri' to create a custom phrase")
+                }
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+                .padding(.vertical, 4)
+            }
+            
+            Section(header: Text("Example Phrases")) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("• \"Hey Siri, tell TimeLap I just started working\"")
+                    Text("• \"Hey Siri, tell TimeLap I just stopped working\"")
+                    Text("• \"Hey Siri, start tracking editing in TimeLap\"")
+                }
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+                .padding(.vertical, 4)
+            }
+            
+            Section(header: Text("About")) {
+                HStack {
+                    Text("Version")
+                    Spacer()
+                    Text("1.0")
+                        .foregroundColor(.secondary)
+                }
+            }
+        }
+        .navigationTitle("Info")
     }
 }
 

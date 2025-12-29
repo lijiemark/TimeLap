@@ -65,7 +65,7 @@ class TimeTrackingManager: ObservableObject {
         )
         let activities = (try? context.fetch(activityDescriptor)) ?? []
         
-        guard let activity = activities.first else {
+        guard activities.first != nil else {
             throw TrackingError.activityNotFound
         }
         
